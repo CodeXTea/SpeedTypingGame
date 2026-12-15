@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17143b">
+<title>OS QUEST — Operating System Adventure</title>
+<style>
+:root{--ink:#201b4b;--muted:#6d6991;--purple:#7557f6;--pink:#ff6db5;--blue:#4bb8ff;--yellow:#ffd45d;--green:#48d6a2;--bg:#f4f2ff;--card:#fff;--shadow:0 12px 0 #dcd6ff,0 18px 30px #34247720}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#e4dcff,transparent 30%),radial-gradient(circle at 95% 15%,#d5f4ff,transparent 25%),var(--bg);font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0} .top{background:#17143b;color:white;padding:13px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}.brand{font-weight:1000;letter-spacing:1px;font-size:20px}.brand span{color:var(--yellow)}.stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#302b60;border:1px solid #514b88;padding:7px 11px;border-radius:30px;font-size:13px;font-weight:800}
+.wrap{max-width:1180px;margin:auto;padding:24px 18px 70px}.hero{background:linear-gradient(125deg,#7457f6,#9b70f9 55%,#ff83bd);border-radius:30px;padding:34px;color:white;box-shadow:0 13px 0 #5940bd,0 22px 40px #4633a533;position:relative;overflow:hidden}.hero:after{content:"🖥️";position:absolute;right:6%;bottom:-22px;font-size:clamp(90px,18vw,190px);filter:drop-shadow(0 15px 8px #24125a55);transform:rotate(-8deg)}.eyebrow{font-size:12px;font-weight:900;letter-spacing:2px;opacity:.85}.hero h1{font-size:clamp(38px,7vw,70px);line-height:.98;margin:12px 0;max-width:650px;letter-spacing:-2px}.hero p{max-width:560px;line-height:1.6;font-size:16px}.hero .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.btn{padding:12px 17px;border-radius:14px;font-weight:900;box-shadow:0 5px 0 #29205b33;transition:.15s transform,.15s box-shadow}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #29205b33}.primary{background:var(--yellow);color:#35265d}.light{background:white;color:#4e3bb4}.dark{background:#262052;color:white}.small{padding:8px 12px;font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 2px 15px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid #e9e5ff;border-radius:22px;padding:19px;box-shadow:var(--shadow)}.module{min-height:185px;position:relative;overflow:hidden}.module .emoji{font-size:37px;display:block;margin-bottom:13px}.module h3{margin:0 0 7px;font-size:18px}.module p{color:var(--muted);font-size:13px;line-height:1.5;min-height:40px}.module .btn{margin-top:7px}.tag{display:inline-block;background:#eeeaff;color:#6149c9;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:900}
+.progressbox{margin-top:20px;background:#ffffffdd;border-radius:18px;padding:15px;display:flex;align-items:center;gap:15px}.bar{height:12px;background:#e9e5ff;border-radius:20px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,#48d6a2,#4bb8ff,#9a71ff);width:0%;border-radius:20px;transition:width .3s}.muted{color:var(--muted)}.view{display:none}.view.active{display:block;animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.back{margin:18px 0}.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.note h3{margin:8px 0}.note p,.note li{line-height:1.6;color:#555174;font-size:14px}.note ul{padding-left:20px}.note .tag{margin-bottom:5px}.callout{background:#f1efff;border-left:4px solid var(--purple);padding:12px 14px;border-radius:10px;margin-top:10px;font-size:13px;line-height:1.5}
+.quizbox{max-width:780px;margin:20px auto}.quiztop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.question{font-size:clamp(21px,4vw,29px);font-weight:950;line-height:1.25;margin:20px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{background:#fff;border:2px solid #e8e3ff;border-radius:16px;padding:15px;text-align:left;font-weight:800;color:var(--ink);box-shadow:0 4px 0 #e1dcf7;min-height:65px}.option:hover{border-color:var(--purple);transform:translateY(-2px)}.option.correct{border-color:#39c991;background:#eafff5}.option.wrong{border-color:#ff7b98;background:#fff0f3}.feedback{display:none;margin-top:15px;padding:14px;border-radius:14px;background:#f0edff;line-height:1.5}.feedback.show{display:block}.quizfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}.timer{font-weight:1000;background:#fff0c6;color:#795100;border-radius:12px;padding:8px 12px}.result{text-align:center;padding:30px}.bigscore{font-size:54px;font-weight:1000;color:var(--purple)}
+.badges{display:flex;gap:10px;flex-wrap:wrap}.badge{background:#fff8dc;border:1px solid #ffe39b;border-radius:14px;padding:10px 13px;font-size:13px;font-weight:800}.leader{width:100%;border-collapse:collapse}.leader td,.leader th{text-align:left;padding:12px;border-bottom:1px solid #eeeafc}.leader th{color:var(--muted);font-size:12px;text-transform:uppercase}
+footer{text-align:center;color:#8580a5;font-size:12px;padding:28px 10px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero:after{opacity:.3;right:-5%}.note-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:25px 21px}.hero p{max-width:100%}.hero:after{font-size:95px;bottom:-10px;right:-12px;opacity:.22}.options{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.stats{width:100%}.progressbox{align-items:flex-start;flex-direction:column}.bar{width:100%;flex:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">🚀 OS <span>QUEST</span></div><div class="stats"><div class="pill">⭐ <span id="xp">0</span> XP</div><div class="pill">🏅 <span id="badgeCount">0</span> badges</div><div class="pill">🔥 <span id="streak">0</span> levels cleared</div></div></header>
+<main class="wrap">
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">YOUR OPERATING SYSTEM ADVENTURE</div><h1>LEVEL UP<br>YOUR OS SKILLS.</h1><p>Explore the world behind your computer. Learn the concepts, beat the challenges, earn XP and become an OS champion!</p><div class="actions"><button class="btn primary" onclick="show('learn')">Start learning ✨</button><button class="btn light" onclick="startQuiz('easy')">Play a quick quiz 🎮</button></div></div>
+<div class="progressbox"><strong>Your progress</strong><div class="bar"><i id="progressBar"></i></div><strong id="progressText">0%</strong></div>
+<div class="section-head"><div><h2>Choose your mission</h2><p>Every mission helps you unlock the next level.</p></div><span class="tag">CHAPTER 1 · OS</span></div>
+<div class="grid">
+<div class="card module"><span class="emoji">📚</span><h3>Learning Hub</h3><p>Explore clear notes from OS products to APIs and system calls.</p><button class="btn primary small" onclick="show('learn')">Open notes</button></div>
+<div class="card module"><span class="emoji">🟢</span><h3>Level 1 · Rookie</h3><p>Warm up with basic OS terms and definitions.</p><button class="btn primary small" onclick="startQuiz('easy')">Play level 1</button></div>
+<div class="card module"><span class="emoji">⚡</span><h3>Level 2 · Explorer</h3><p>Apply your knowledge to examples and situations.</p><button class="btn primary small" onclick="startQuiz('medium')">Play level 2</button></div>
+<div class="card module"><span class="emoji">🔥</span><h3>Level 3 · Master</h3><p>Challenge yourself with deeper scenarios.</p><button class="btn primary small" onclick="startQuiz('hard')">Play level 3</button></div>
+<div class="card module"><span class="emoji">🏆</span><h3>Final Challenge</h3><p>Mix the chapter topics in one final test.</p><button class="btn primary small" onclick="startQuiz('final')">Enter challenge</button></div>
+<div class="card module"><span class="emoji">🎖️</span><h3>My achievements</h3><p>See your XP, earned badges and personal best.</p><button class="btn primary small" onclick="show('profile')">View rewards</button></div>
+</div>
+</section>
 
+<section id="learn" class="view">
+<button class="btn dark small back" onclick="show('home')">← Back to home</button>
+<div class="section-head"><div><h2>📚 Learning Hub</h2><p>Chapter 1 · Introduction to Operating System</p></div><span class="tag">STUDY MODE</span></div>
+<div class="note-grid">
+<article class="card note"><span class="tag">1.1.5 · OS PRODUCTS</span><h3>🔓 Open-source OS</h3><p>Operating systems available in source-code format. A community can view, share, modify, debug, analyze and support the code.</p><ul><li>Community contributions can help find and fix bugs.</li><li>Revenue may come from support contracts and hardware sales.</li><li>Examples in the PDF: Linux, FreeBSD, ReactOS, Haiku, FreeDOS and Android.</li></ul></article>
+<article class="card note"><span class="tag">1.1.5 · OS PRODUCTS</span><h3>🔒 Closed-source OS</h3><p>Uses proprietary code kept secret to prevent use by other entities. It may be free or paid; development is typically funded and directed by a company.</p><ul><li>Most third parties cannot view the programming code.</li><li>Examples in the PDF: Microsoft Windows, Solaris Unix, OS X, Mac OS, BeOS, OS/2, Windows Phone, iOS and Symbian OS.</li></ul></article>
+<article class="card note"><span class="tag">1.1.6 · OS CONCEPTS</span><h3>🧩 Multitasking</h3><p>Several processes appear to run at the same time by sharing processing resources such as the CPU.</p><p><b>Context switch:</b> Reassigning a CPU from one task to another. Frequent switches create the illusion of parallelism.</p><div class="callout">Example: Writing a note while downloading a file and printing an email message.</div></article>
+<article class="card note"><span class="tag">1.1.6 · OS CONCEPTS</span><h3>🧠 Multiprogramming</h3><p>Loading many programs at one time to share a single CPU. Several programs reside simultaneously in main memory and use preset slices of CPU time.</p><div class="callout">Purpose: Designed to maximize CPU usage.</div></article>
+<article class="card note"><span class="tag">1.1.6 · OS CONCEPTS</span><h3>⏱️ Time sharing</h3><p>Sharing a computing resource among many users by means of multiprogramming and multitasking.</p><ul><li>Many users can interact concurrently with one computer.</li><li>Frequent CPU switching lets users interact with programs while they run.</li><li>Can lower the cost of providing computing capability.</li></ul></article>
+<article class="card note"><span class="tag">1.1.6 · OS CONCEPTS</span><h3>📥 Buffering</h3><p>A memory area that stores data being transferred between two devices, or between a device and an application.</p><ul><li>Acts as a holding area.</li><li>Helps handle speed mismatches between producer and consumer.</li><li>Adapts devices with different data-transfer sizes.</li></ul><div class="callout">Example: A word processor keeps file changes in a buffer before saving them to disk.</div></article>
+<article class="card note"><span class="tag">1.1.6 · OS CONCEPTS</span><h3>🖨️ Spooling</h3><p>Short for <b>Simultaneous Peripheral Operation On-Line</b>. A buffer holds output for a device, such as a printer, that cannot accept interleaved data streams.</p><p>It collects input or output in a disk file to speed up I/O and minimize process waiting.</p></article>
+<article class="card note"><span class="tag">1.1.6 · OS CONCEPTS</span><h3>⚡ Caching</h3><p>A component that transparently stores data so future requests can be served faster.</p><ul><li>Cache can be found in CPU, disk and web.</li><li>CPU cache is small, fast memory on or close to the CPU.</li><li>Disk page cache in main memory is managed by software (OS kernel), according to the PDF.</li></ul></article>
+<article class="card note"><span class="tag">1.1.7 · OS COMPONENTS</span><h3>🧰 Kernel, Shell & File System</h3><p><b>Kernel:</b> Core part that stays in main memory and performs essential tasks such as memory management and disk I/O.</p><p><b>Shell:</b> Command interpreter that gets and executes the next user-specified command. Examples: PowerShell, Bash, Csh and Ksh.</p><p><b>File system:</b> Organizes how files are named and placed logically for storage and retrieval in directories and subdirectories.</p></article>
+<article class="card note"><span class="tag">1.1.8 · APPLICATION INTERACTION</span><h3>🔗 Applications and OS</h3><p>Applications interact with the operating system through an <b>Application Programming Interface (API)</b>. When an application needs to read or write data, it makes a call to the operating system.</p><div class="callout">Application → API / system-call interface → OS services</div></article>
+<article class="card note"><span class="tag">1.1.9 · OS INTERFACES</span><h3>🖱️ Four interfaces</h3><ul><li><b>Command Line (CLI):</b> Text-only; users type commands and press Enter.</li><li><b>Voice Actuated:</b> Device controlled by human voice commands.</li><li><b>Graphical User Interface (GUI):</b> Activate commands by clicking icons with a mouse or touchscreen.</li><li><b>Web Form:</b> Enter information, such as a username, that is sent to a server database.</li></ul></article>
+<article class="card note"><span class="tag">1.1.10 · SYSTEM CALLS & API</span><h3>🧑‍💻 System calls and API</h3><p><b>System call:</b> How a program requests a service from the OS kernel; it provides an interface between a process and the operating system.</p><p><b>API:</b> Defines functions available to an application programmer/developer. The PDF lists Win32 API, POSIX API and Java API.</p><div class="callout">Applications are typically programmed against an API, not directly against system calls. API functions may use one system call, multiple system calls, or none.</div></article>
+</div>
+</section>
+
+<section id="quiz" class="view">
+<button class="btn dark small back" onclick="show('home')">← Exit mission</button>
+<div class="quizbox card">
+<div class="quiztop"><span class="tag" id="levelTag">LEVEL 1</span><span class="timer" id="timer">⏱ 20s</span></div>
+<div class="bar" style="margin-top:15px"><i id="quizProgress"></i></div>
+<div class="quiztop" style="margin-top:9px"><small class="muted" id="qCounter">Question 1</small><small class="muted" id="qPoints">+10 XP</small></div>
+<div id="question" class="question"></div><div id="options" class="options"></div>
+<div id="feedback" class="feedback"></div>
+<div class="quizfoot"><button class="btn light small" onclick="toggleSound()" id="soundBtn">🔊 Sound on</button><button class="btn primary" id="nextBtn" onclick="nextQuestion()" disabled>Next question →</button></div>
+</div>
+</section>
+
+<section id="profile" class="view">
+<button class="btn dark small back" onclick="show('home')">← Back to home</button>
+<div class="section-head"><div><h2>🏆 Your trophy room</h2><p>Your achievements are saved on this device.</p></div></div>
+<div class="grid">
+<div class="card"><span class="emoji">⭐</span><h3 id="totalXP">0 XP</h3><p class="muted">Total experience points</p></div>
+<div class="card"><span class="emoji">🎯</span><h3 id="accuracy">0%</h3><p class="muted">Answer accuracy</p></div>
+<div class="card"><span class="emoji">🏁</span><h3 id="cleared">0</h3><p class="muted">Missions completed</p></div>
+</div>
+<div class="section-head"><div><h2>🎖️ Badges unlocked</h2><p>Keep playing to collect them all.</p></div></div><div class="card"><div id="badgeList" class="badges"></div></div>
+<div class="section-head"><div><h2>🥇 Local leaderboard</h2><p>Personal best on this device. No online accounts required.</p></div></div>
+<div class="card"><table class="leader"><thead><tr><th>Rank</th><th>Player</th><th>XP</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
+</section>
+<footer>OS QUEST · Built for learning · Based on Chapter 1, Sections 1.1.5–1.1.10</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('osquest')||'{"xp":0,"answered":0,"correct":0,"cleared":0,"badges":[],"best":0}');
+let sound=true,quiz=[],idx=0,score=0,locked=false,tick=null,timeLeft=20,level='easy';
+function save(){localStorage.setItem('osquest',JSON.stringify(data));updateStats()}
+function updateStats(){$('xp').textContent=data.xp;$('badgeCount').textContent=data.badges.length;$('streak').textContent=data.cleared;$('progressBar').style.width=Math.min(100,data.cleared/4*100)+'%';$('progressText').textContent=Math.min(100,Math.round(data.cleared/4*100))+'%'}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');if(id==='profile')renderProfile();window.scrollTo({top:0,behavior:'smooth'})}
+function beep(freq=600){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=.05;o.start();o.stop(c.currentTime+.09)}catch(e){}}
+const bank={
+easy:[
+['Which type of OS makes its source code available to view and modify?',['Open-source OS','Closed-source OS','Web-form OS','Voice-actuated OS'],0,'Open-source code is available in source-code format and can be viewed and modified.'],
+['What is the shell also known as?',['Memory manager','Command interpreter','File directory','CPU scheduler'],1,'The PDF describes the shell as the command interpreter that gets and executes user commands.'],
+['Which OS component remains in main memory and performs essential tasks?',['Shell','File system','Kernel','API'],2,'The kernel resides in main memory and handles essential tasks such as memory management and disk I/O.'],
+['Which interface uses typed text commands?',['GUI','Voice actuated','Web form','Command Line (CLI)'],3,'CLI is a text-only interface where the user enters commands and presses Enter.'],
+['What does API stand for?',['Application Programming Interface','Automatic Program Internet','Application Process Input','Advanced Peripheral Instruction'],0,'API stands for Application Programming Interface.'],
+['True or False: A web form can collect a username and send it to a server database.',['True','False'],0,'The PDF gives login pages and online registration as examples of web forms.'],
+['True or False: Closed-source code is freely viewable and modifiable by everyone.',['True','False'],1,'Closed-source code is proprietary and kept secret from most third parties.']
+],
+medium:[
+['A student writes a document, downloads a file and prints an email during one session. Which concept is illustrated?',['Caching','Multitasking','Spooling','Time sharing'],1,'Several tasks appear to run at the same time; the PDF uses a similar example for multitasking.'],
+['A computer loads several programs into main memory so they can share one CPU. What is this?',['Multiprogramming','Buffering','GUI','Spooling'],0,'Multiprogramming loads many programs to share a single CPU and aims to maximize CPU usage.'],
+['Several users interact concurrently with one computer through frequent CPU switching. Which concept is this?',['Caching','Buffering','Time sharing','File system'],2,'Time sharing allows many users to interact concurrently using multiprogramming and multitasking.'],
+['A word processor temporarily keeps file changes before updating the disk file when saved. Which concept?',['Spooling','Buffering','Voice actuation','System call'],1,'The PDF gives a word processor buffer as a holding area for file changes before saving.'],
+['A shared printer receives queued output collected in a disk file. Which technique is being used?',['Caching','Multiprogramming','Spooling','GUI'],2,'Spooling collects output for slower devices such as printers and minimizes process waiting.'],
+['Which is listed as an API example for UNIX, Linux and Mac OS?',['Win32 API','POSIX API','Java API only','PowerShell API'],1,'The PDF lists POSIX API for POSIX-based systems including UNIX, Linux and Mac OS.'],
+['True or False: A context switch reassigns a CPU from one task to another.',['True','False'],0,'That is the definition of context switch in the PDF.']
+],
+hard:[
+['An application needs to read data. According to the chapter, how does it interact with the OS?',['It edits kernel memory directly','It makes a call to the OS through the application interface','It must use a printer buffer','It changes the file system source code'],1,'The PDF says application and OS interaction is through API; read/write needs cause a call to the OS.'],
+['Which statement best describes the relationship between an API and system calls?',['Every API function must be exactly one system call','Applications are typically programmed against APIs, which may use one, many or no system calls','System calls are used only by web forms','An API is the physical CPU cache'],1,'The chapter explains that API interfaces can be implemented as one system call, multiple calls, or without system calls.'],
+['A developer wants to let users click desktop icons with a mouse or touchscreen. Which interface fits?',['CLI','Voice actuated','GUI','Web form'],2,'GUI activates OS commands through graphical elements such as desktop icons.'],
+['A user speaks a command to dial a contact without pressing buttons. Which interface is this?',['Voice actuated','CLI','File system','GUI'],0,'Voice-actuated interfaces control a device using the human voice.'],
+['Which option correctly matches the PDF definition?',['Cache: temporary holding area for device transfer only','Buffer: stores data so future requests are faster','Spooling: organizes file names into folders','File system: queues printer output'],0,'Caching stores data so future requests can be served faster. A buffer holds data during transfer; spooling queues device I/O; file systems organize files.'],
+['A program requests a service from the OS kernel. What is the request mechanism called?',['Application icon','System call','Web form','Context switch'],1,'A system call is how a program requests a service from the operating system kernel.']
+],
+final:[
+['Which pair contains two open-source OS examples named in the PDF?',['Linux and FreeBSD','Windows and iOS','OS X and BeOS','Windows Phone and Symbian'],0,'Linux and FreeBSD are both listed as open-source OS examples.'],
+['A CPU switches frequently between jobs so many users can interact with programs. Which concept is emphasized?',['Buffering','Time sharing','Caching','File system'],1,'Time sharing enables concurrent interaction by switching among jobs frequently.'],
+['Which component organizes files in directories and subdirectories for storage and retrieval?',['Kernel','Shell','File system','API'],2,'The file system defines how files are named and placed logically for storage and retrieval.'],
+['Which is NOT one of the four OS interfaces listed in the chapter?',['Command Line','Voice Actuated','Graphical User Interface','Multiprogramming'],3,'The four interfaces are CLI, voice actuated, GUI and web form. Multiprogramming is an OS concept, not an interface.'],
+['Which technique uses a disk file to collect output going to a slow printer?',['Spooling','Caching','Time sharing','Context switching'],0,'Spooling collects output for slow output devices such as printers in a disk file.'],
+['Which API is named for designing programs that run on the Java Virtual Machine?',['Win32 API','POSIX API','Java API','Bash API'],2,'The PDF names Java API for programs that run on the Java Virtual Machine.'],
+['True or False: A cache holds a copy of data on faster storage while the item resides elsewhere.',['True','False'],0,'The PDF distinguishes cache as a faster copy of an item that resides elsewhere.'],
+['True or False: A system call provides an interface between a process and the operating system.',['True','False'],0,'This is the definition given in the system calls section.']
+]};
+function startQuiz(l){level=l;quiz=bank[l].map((q,i)=>({q,i}));idx=0;score=0;show('quiz');$('levelTag').textContent=({easy:'LEVEL 1 · ROOKIE',medium:'LEVEL 2 · EXPLORER',hard:'LEVEL 3 · MASTER',final:'🏆 FINAL CHALLENGE'})[l];renderQ()}
+function renderQ(){locked=false;clearInterval(tick);timeLeft=level==='final'?18:20;$('timer').textContent='⏱ '+timeLeft+'s';$('qCounter').textContent=`Question ${idx+1} of ${quiz.length}`;$('qPoints').textContent='+'+(level==='final'?20:level==='hard'?15:10)+' XP';$('quizProgress').style.width=(idx/quiz.length*100)+'%';let q=quiz[idx].q;$('question').textContent=q[0];$('feedback').className='feedback';$('feedback').textContent='';$('nextBtn').disabled=true;$('nextBtn').textContent=idx===quiz.length-1?'Finish mission 🏁':'Next question →';$('options').innerHTML=q[1].map((o,i)=>`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');tick=setInterval(()=>{timeLeft--;$('timer').textContent='⏱ '+timeLeft+'s';if(timeLeft<=0){clearInterval(tick);if(!locked)answer(-1,true)}},1000)}
+function answer(choice,timeout=false){if(locked)return;locked=true;clearInterval(tick);let q=quiz[idx].q,correct=choice===q[2];data.answered++;if(correct){data.correct++;score+=level==='final'?20:level==='hard'?15:10;beep(820)}else beep(220);document.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});$('feedback').className='feedback show';$('feedback').innerHTML=(correct?'🌟 <b>Great job!</b> ':'💡 <b>'+ (timeout?'Time is up!':'Not quite!')+'</b> ')+q[3];$('nextBtn').disabled=false}
+function nextQuestion(){if(!locked)return;if(idx<quiz.length-1){idx++;renderQ()}else{clearInterval(tick);data.xp+=score;data.cleared++;data.best=Math.max(data.best,score);let earned=[];if(data.cleared>=1)earned.push('🚀 First mission');if(data.correct>=5)earned.push('🧠 Brain power');if(score>=quiz.length*(level==='final'?20:level==='hard'?15:10)*.8)earned.push('💎 High scorer');if(level==='final')earned.push('👑 OS Quest Champion');earned.forEach(b=>{if(!data.badges.includes(b))data.badges.push(b)});save();$('quiz').innerHTML=`<button class="btn dark small back" onclick="show('home')">← Home</button><div class="card result quizbox"><div style="font-size:65px">🏆</div><h2>MISSION COMPLETE!</h2><div class="bigscore">${score} XP</div><p class="muted">You completed ${quiz.length} questions.</p><p>Correct answers: ${quiz.filter((x,i)=>true).length} questions attempted.</p><div class="badges" style="justify-content:center">${earned.map(x=>`<span class="badge">${x}</span>`).join('')||'<span class="badge">Keep practising!</span>'}</div><button class="btn primary" style="margin-top:22px" onclick="location.reload();show('home')">Continue adventure</button></div>`}}
+function toggleSound(){sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound on':'🔇 Sound off';if(sound)beep()}
+function renderProfile(){$('totalXP').textContent=data.xp+' XP';$('accuracy').textContent=(data.answered?Math.round(data.correct/data.answered*100):0)+'%';$('cleared').textContent=data.cleared;$('badgeList').innerHTML=data.badges.length?data.badges.map(b=>`<span class="badge">${b}</span>`).join(''):'<span class="muted">No badges yet. Complete a mission to earn your first one!</span>';$('leaderRows').innerHTML=`<tr><td>🥇 1</td><td>You</td><td>${data.xp} XP</td></tr><tr><td>2</td><td>OS Explorer (sample)</td><td>250 XP</td></tr><tr><td>3</td><td>Kernel Rookie (sample)</td><td>120 XP</td></tr>`}
+updateStats();
+</script>
+</body></html>
